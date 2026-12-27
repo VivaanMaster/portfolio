@@ -1,187 +1,318 @@
 <!DOCTYPE html>
-<!--
-  index.html — the STRUCTURE of the site (what's on the page).
-  style.css  — the LOOK (colors, spacing, layout).
-  script.js  — the BEHAVIOR (mobile menu, typing effect, scroll animations).
-
-  Anything marked  TODO  is a placeholder you should replace with your own info.
--->
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <!-- This line makes the site scale properly on phones -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vivaan Master | Software Engineering Student</title>
-  <meta name="description" content="Portfolio of Vivaan Master, Software Engineering student at Western University, looking for software internships." />
-
-  <!-- Fonts from Google Fonts: Inter for text, JetBrains Mono for the "code" look -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vivaan Master | AI and quant software</title>
+<meta name="claude:search" content="A clean personal portfolio for a software engineering student focused on AI and quantitative finance. It covers focus areas, projects with key figures, experience, education and contact links, on a dark page with a single static chart of simulated price paths. Also called a developer portfolio or personal site.">
+<meta name="description" content="Vivaan Master, Software Engineering student at Western University building AI and quant software. Looking for Summer 2027 software and quant internships.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark light;
+  --bg:light-dark(#f6f6f8,#0a0b10);--panel:light-dark(#ffffff,#11131a);--line:light-dark(#e1e2e8,#22252f);
+  --ink:light-dark(#14151b,#ececf2);--dim:light-dark(#62646f,#8d90a0);
+  --ai:light-dark(#6d3fe0,#a98bff);--quant:light-dark(#d9480f,#f89540);--up:light-dark(#0b8a5f,#4fd1a0);
+  --sans:"Geist",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto!important}}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ai);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--panel);transition:border-color .15s}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ai)}
+</style>
 </head>
 <body>
 
-  <!-- ============ NAVIGATION BAR ============ -->
-  <header class="nav">
-    <a href="#top" class="logo">&lt;vivaan /&gt;</a>
-
-    <!-- The "hamburger" button only shows on small screens (see style.css) -->
-    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav class="nav-links">
-      <a href="#about"><span class="num">01.</span> About</a>
-      <a href="#projects"><span class="num">02.</span> Projects</a>
-      <a href="#resume"><span class="num">03.</span> Resume</a>
-      <a href="#contact"><span class="num">04.</span> Contact</a>
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:58px;gap:16px}
+.logo{font:700 16px var(--sans);text-decoration:none;letter-spacing:-.02em}
+.nav nav{margin-left:auto;display:flex;gap:24px;font-size:14px}
+.nav nav a{text-decoration:none;color:var(--dim)}
+.nav nav a:hover{color:var(--ink)}
+.nav nav a.r{color:var(--ink);font-weight:600}
+@media(max-width:640px){.nav nav a.o{display:none}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Vivaan Master</a>
+    <nav aria-label="Sections">
+      <a class="o" href="#focus">Focus</a><a class="o" href="#projects">Projects</a><a class="o" href="#experience">Experience</a><a href="#contact">Contact</a><a class="r" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main id="top">
+<main id="top">
 
-    <!-- ============ HERO (the first thing people see) ============ -->
-    <section class="hero">
-      <p class="mono accent">Hi, my name is</p>
-      <h1>Vivaan Master.</h1>
-      <h2 class="muted">I build <span class="typed" data-words='["software.", "embedded systems.", "AI tools.", "data projects."]'></span><span class="cursor">|</span></h2>
-      <p class="hero-text">
-        Software Engineering student at <strong>Western University</strong>,
-        looking for <strong>Summer 2027 software internships</strong>. <!-- TODO: adjust the term you're applying for -->
-      </p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn">View my work</a>
-        <a href="resume.pdf" class="btn btn-ghost" target="_blank" rel="noopener">Download resume</a>
+<style>
+.hero{position:relative;padding:clamp(64px,10vw,120px) 0 clamp(64px,8vw,96px);overflow:hidden}
+.hero svg{position:absolute;right:-4%;top:50%;transform:translateY(-50%);width:min(48%,640px);height:auto;opacity:.9;pointer-events:none}
+.hero .wrap{position:relative}
+.badge{display:inline-flex;gap:8px;align-items:center;font:500 13px var(--mono);color:var(--dim);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--up)}
+.hero h1{font:800 clamp(42px,6.6vw,86px)/.98 var(--sans);letter-spacing:-.05em;margin:22px 0;max-width:12ch}
+.hero h1 span{background:linear-gradient(90deg,var(--ai),var(--quant));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:19px;color:var(--dim);max-width:46ch;margin-bottom:32px}
+.hero p b{color:var(--ink);font-weight:600}
+.kpis{display:flex;flex-wrap:wrap;gap:36px;margin-top:48px}
+.kpis b{display:block;font:600 26px var(--mono);letter-spacing:-.02em}
+.kpis span{font-size:13px;color:var(--dim)}
+@media(max-width:860px){.hero svg{opacity:.28;width:110%;right:-30%}}
+</style>
+<section class="hero">
+  <svg id="fan" viewBox="0 0 760 420" aria-hidden="true"></svg>
+  <div class="wrap">
+    <span class="badge"><i></i>Open to Summer 2027 internships</span>
+    <h1>Building software for <span>AI and quant.</span></h1>
+    <p>I'm a Software Engineering student at Western University. I build LLM pipelines, trading research tools and the systems behind them. <b>Looking for software and quant internships.</b></p>
+    <div class="btns">
+      <a class="btn p" href="#projects">See projects</a>
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Download resume</a>
+    </div>
+    <div class="kpis">
+      <div><b>83.7%</b><span>first-year average</span></div>
+      <div><b>7,077</b><span>SEC filings parsed by LLMs</span></div>
+      <div><b>3</b><span>certifications: AWS, Bloomberg, Google</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+section.blk{padding:88px 0;border-top:1px solid var(--line)}
+.h2{font:800 clamp(30px,3.8vw,46px)/1.05 var(--sans);letter-spacing:-.04em}
+.sub{color:var(--dim);margin:12px 0 40px;max-width:58ch}
+.focus{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px}
+.fcard .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px}
+.fcard .ic svg{width:22px;height:22px}
+.fcard h3{font:700 21px var(--sans);letter-spacing:-.02em;margin-bottom:8px}
+.fcard p{color:var(--dim);font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.pills span{font:12px var(--mono);padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--dim)}
+.ai{color:var(--ai);background:color-mix(in srgb,var(--ai) 14%,transparent)}
+.qt{color:var(--quant);background:color-mix(in srgb,var(--quant) 14%,transparent)}
+.sw{color:var(--up);background:color-mix(in srgb,var(--up) 14%,transparent)}
+@media(max-width:900px){.focus{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk" id="focus">
+  <div class="wrap">
+    <h2 class="h2">What I work on</h2>
+    <p class="sub">Three areas, often in the same project.</p>
+    <div class="focus">
+      <div class="fcard">
+        <div class="ic ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div>
+        <h3>AI and LLMs</h3>
+        <p>Pipelines that use language models to read documents, write analysis and make recommendations, with costs and quality kept in check.</p>
+        <div class="pills"><span>Claude API</span><span>Gemini API</span><span>prompt design</span></div>
       </div>
-    </section>
+      <div class="fcard">
+        <div class="ic qt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 16l5-6 4 3 7-9"/><path d="M15 4h5v5"/></svg></div>
+        <h3>Quant research</h3>
+        <p>Backtesting, screening and risk rules, plus the statistics to tell a real signal from luck.</p>
+        <div class="pills"><span>backtesting</span><span>Sharpe</span><span>FDR</span><span>risk</span></div>
+      </div>
+      <div class="fcard">
+        <div class="ic sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg></div>
+        <h3>Software and systems</h3>
+        <p>Full-stack apps, cloud and embedded C++, built to run reliably.</p>
+        <div class="pills"><span>Python</span><span>C++</span><span>React</span><span>Node.js</span><span>AWS</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="section reveal">
-      <h2 class="section-title"><span class="num">01.</span> About me</h2>
-      <div class="about-grid">
+<style>
+.projects{display:grid;gap:20px}
+.pcard{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:34px}
+.tagrow{display:flex;gap:8px;margin-bottom:14px}
+.tagrow span{font:500 12px var(--mono);padding:4px 10px;border-radius:999px}
+.pcard h3{font:800 32px/1.05 var(--sans);letter-spacing:-.035em}
+.meta{font:13px var(--mono);color:var(--dim);margin:8px 0 16px}
+.pcard ul{list-style:none}
+.pcard li{position:relative;padding-left:18px;margin-bottom:9px;font-size:15px;line-height:1.55;color:var(--dim)}
+.pcard li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.pcard .lnk{display:inline-block;margin-top:10px;font-weight:600;color:var(--ai)}
+.nums{display:grid;gap:12px;align-content:start}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.nums b{display:block;font:600 30px/1 var(--mono);letter-spacing:-.02em}
+.nums span{font-size:13px;color:var(--dim);display:block;margin-top:6px}
+@media(max-width:860px){.pcard{grid-template-columns:minmax(0,1fr);gap:24px;padding:24px}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums b{font-size:20px}}
+@media(max-width:460px){.nums{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk" id="projects">
+  <div class="wrap">
+    <h2 class="h2">Projects</h2>
+    <p class="sub">Things I've designed and built myself.</p>
+    <div class="projects">
+      <article class="pcard">
         <div>
-          <!-- TODO: rewrite this in your own voice -->
-          <p>
-            I'm a first-year Software Engineering student at Western University in London, Ontario.
-            I like building things that touch the real world: from microcontrollers logging sensor data
-            in a field overnight, to Python tools that automate the boring parts of a job search.
-          </p>
-          <p>
-            Right now I'm leading projects at the Western Quantum Club and building
-            <strong>MacroMind</strong>, an AI-driven stock analysis platform.
-          </p>
-          <p>A few technologies I've been working with:</p>
-          <ul class="skills">
-            <li>Python</li><li>C++</li><li>Java</li>
-            <li>SQL</li><li>R</li><li>MATLAB</li>
-            <li>Arduino</li><li>Git / GitHub</li><li>Embedded systems</li>
+          <div class="tagrow"><span class="ai">AI</span><span class="qt">Quant</span></div>
+          <h3>Filing Alpha</h3>
+          <p class="meta">8-K quant research pipeline · Oct – Nov 2026</p>
+          <ul>
+            <li>Python pipeline that parsed 7,077 SEC 8-K filings across 49 stocks (2016–2026) and used LLMs to generate trading hypotheses, reading 1,717 filings for $5.41 in API cost.</li>
+            <li>Point-in-time backtester with transaction costs, market hedging, and FDR and deflated Sharpe tests for overfitting.</li>
+            <li>0 of 37 hypotheses beat luck out-of-sample: best Sharpe 0.39 against 1.02 expected by chance.</li>
+          </ul>
+          <a class="lnk" href="https://github.com/VivaanMaster/filing-alpha" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div class="nums">
+          <div><b>7,077</b><span>8-K filings parsed</span></div>
+          <div><b>$5.41</b><span>API cost to read 1,717 filings</span></div>
+          <div><b>0 / 37</b><span>hypotheses beat luck</span></div>
+        </div>
+      </article>
+
+      <article class="pcard">
+        <div>
+          <div class="tagrow"><span class="ai">AI</span><span class="qt">Quant</span><span class="sw">Full-stack</span></div>
+          <h3>MacroMind</h3>
+          <p class="meta">Founder and lead developer · Jan – Jun 2026</p>
+          <ul>
+            <li>Full-stack investment terminal that uses the Gemini API to write due-diligence tear sheets with bull and bear theses, fair-value estimates and cited sources.</li>
+            <li>Three-gate quality screen: ROIC above 12%, debt-to-equity below 1.5 and PEG below 1.5.</li>
+            <li>Portfolio risk guardrails: position caps, trailing stops and rule-based sell triggers.</li>
           </ul>
         </div>
-        <!-- A simple "code card" instead of a photo. Swap for <img src="me.jpg"> if you want a photo. -->
-        <div class="code-card" aria-hidden="true">
-<pre><span class="k">const</span> vivaan = {
-  school: <span class="s">"Western University"</span>,
-  program: <span class="s">"Software Engineering"</span>,
-  graduating: <span class="n">2029</span>,
-  location: <span class="s">"Ontario, Canada"</span>,
-  lookingFor: <span class="s">"internships"</span>,
-};</pre>
+        <div class="nums">
+          <div><b>3</b><span>quality gates before any analysis</span></div>
+          <div><b>Gemini</b><span>writes each tear sheet</span></div>
+          <div><b>Bull + bear</b><span>both cases, with sources</span></div>
         </div>
-      </div>
-    </section>
+      </article>
 
-    <!-- ============ PROJECTS ============ -->
-    <!-- Each project is one <article class="card">. Copy one to add more. -->
-    <section id="projects" class="section reveal">
-      <h2 class="section-title"><span class="num">02.</span> Projects</h2>
-      <div class="cards">
-
-        <article class="card">
-          <div class="card-top">
-            <span class="folder">&#128193;</span>
-            <a href="https://github.com/VivaanMaster/filing-alpha" class="card-link" aria-label="Filing Alpha on GitHub" target="_blank" rel="noopener">&#8599;</a>
-          </div>
-          <h3>Filing Alpha</h3>
-          <p>Quant research pipeline that reads 7,000 SEC filings with four Claude models, turns them into trading hypotheses, and tests each one against luck. Honest result: 0 of 37 survived.</p>
-          <ul class="tags"><li>Python</li><li>Claude API</li><li>Backtesting</li><li>Statistics</li></ul>
-        </article>
-
-        <article class="card">
-          <div class="card-top">
-            <span class="folder">&#128193;</span>
-          </div>
-          <h3>MacroMind</h3>
-          <p>AI-driven stock analysis platform that automates financial data analysis and generates structured investment insights from market data.</p>
-          <ul class="tags"><li>Python</li><li>AI</li><li>Data analysis</li></ul>
-        </article>
-
-
-        <article class="card">
-          <div class="card-top">
-            <span class="folder">&#128193;</span>
-          </div>
+      <article class="pcard">
+        <div>
+          <div class="tagrow"><span class="sw">Embedded</span></div>
           <h3>Light Pollution Monitor</h3>
-          <p>Embedded device with multiple optical sensors that measures nighttime light intensity and spectrum, logging to microSD for ~48-hour field deployments.</p>
-          <ul class="tags"><li>C++</li><li>Arduino</li><li>Sensors</li></ul>
-        </article>
+          <p class="meta">Engineering design project · Sep 2025 – Apr 2026</p>
+          <ul>
+            <li>Weatherproof monitor in C++ on an Adafruit Feather M0 with a 10-channel spectral sensor (415–680 nm plus NIR).</li>
+            <li>microSD logging with 5-second flushes so a power cut loses almost no data.</li>
+          </ul>
+        </div>
+        <div class="nums">
+          <div><b>53 h</b><span>runtime, 48 h required</span></div>
+          <div><b>$89</b><span>build cost, $100 budget</span></div>
+          <div><b>10</b><span>spectral channels</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
+<style>
+.job{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.job time{font:13px/1.9 var(--mono);color:var(--dim)}
+.job h3{font:700 21px/1.2 var(--sans);letter-spacing:-.02em}
+.job .org{color:var(--dim);font-size:15px;margin:4px 0 12px}
+.job ul{padding-left:18px;max-width:68ch}
+.job li{margin-bottom:6px}
+.job .tagrow{margin:0 0 8px}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr);gap:6px}}
+</style>
+<section class="blk" id="experience">
+  <div class="wrap">
+    <h2 class="h2">Experience</h2>
+    <p class="sub">Most recent first.</p>
+    <div>
+      <article class="job"><time>Sep 2026 – present</time><div>
+        <div class="tagrow"><span class="qt">Quant</span></div>
+        <h3>Director of Projects</h3><p class="org">Western Quantum Club, Western Engineering Society</p>
+        <ul><li>Coordinate quantum computing projects across business, research and application portfolios, setting goals, milestones and deliverables.</li><li>Contribute to real-world quantum applications, including quantum algorithms for finance and optimization.</li></ul></div></article>
+      <article class="job"><time>Jun – Sep 2026</time><div>
+        <h3>Web Design Lead</h3><p class="org">Modh Gandhi Samaj of Ontario, Brampton (non-profit)</p>
+        <ul><li>Designed and maintained the organization's web content with Claude Code and HTML so members could find information easily.</li><li>Streamlined online outreach, helping event participation pass 300 attendees.</li></ul></div></article>
+      <article class="job"><time>May – Aug 2026</time><div>
+        <div class="tagrow"><span class="ai">AI</span></div>
+        <h3>Marketing Research Intern, AI Product Team</h3><p class="org">Roam X, Toronto (hybrid), restaurant discovery app</p>
+        <ul><li>Designed and tested Claude LLM prompts for the app's personalized restaurant recommendations, validated with a 19–26 test group.</li><li>Researched target audiences to shape scripts for about 100 TikTok and Instagram videos, reaching 30K+ total views.</li></ul></div></article>
+    </div>
+  </div>
+</section>
 
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font:700 19px var(--sans);letter-spacing:-.02em;margin-bottom:8px}
+.card p{color:var(--dim);font-size:15px}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="blk" id="education">
+  <div class="wrap">
+    <h2 class="h2">Education and skills</h2>
+    <p class="sub">Where I learned it, and what I use.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Western University</h3>
+        <p>BESc Software Engineering, Sep 2025 – Apr 2029 (expected). First-year average 83.7%, Western Scholarship of Distinction.</p>
+        <div class="pills"><span>Algorithms &amp; Data Structures</span><span>Software Design</span><span>Software Construction</span><span>Discrete Structures</span><span>Applied Probability &amp; Statistics</span></div>
       </div>
-    </section>
-
-    <!-- ============ RESUME / EXPERIENCE ============ -->
-    <section id="resume" class="section reveal">
-      <h2 class="section-title"><span class="num">03.</span> Experience</h2>
-
-      <ol class="timeline">
-        <li>
-          <span class="date mono">Jun 2026 – Sep 2026</span>
-          <h3>Web Design Lead <span class="accent">@ Modh Gandhi Samaj of Ontario</span></h3>
-          <p>Designed and maintained the organization's web content and helped grow event participation past 300 attendees.</p>
-        </li>
-        <li>
-          <span class="date mono">Sep 2025 – Present</span>
-          <h3>Director of Projects <span class="accent">@ Western Quantum Club</span></h3>
-          <p>Set goals and milestones for quantum computing projects and work with students and industry partners.</p>
-        </li>
-        <li>
-          <span class="date mono">Sep 2023 – Aug 2025</span>
-          <h3>Intern <span class="accent">@ Grow with Google</span></h3>
-          <p>Data analytics projects with Excel, SQL and R: cleaning, analyzing and visualizing datasets of 1,000+ entries.</p>
-        </li>
-        <li>
-          <span class="date mono">Sep 2025 – Apr 2029</span>
-          <h3>B.E. Software Engineering <span class="accent">@ Western University</span></h3>
-          <p>London, Ontario.</p>
-        </li>
-      </ol>
-
-      <a href="resume.pdf" class="btn" target="_blank" rel="noopener">View full resume (PDF)</a>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="section contact reveal">
-      <h2 class="section-title center"><span class="num">04.</span> Get in touch</h2>
-      <p>
-        I'm looking for software internships. If you have a role, a question or just want
-        to say hi, my inbox is open.
-      </p>
-      <a href="mailto:vivaan.master07@gmail.com" class="btn">Say hello</a>
-      <div class="socials">
-        <a href="https://github.com/VivaanMaster" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vivaan-master-83622a257/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="mailto:vivaan.master07@gmail.com">Email</a>
+      <div class="card">
+        <h3>Languages and tools</h3>
+        <div class="pills"><span>Python</span><span>C++</span><span>Java</span><span>SQL</span><span>R</span><span>MATLAB</span><span>React</span><span>Node.js</span><span>AWS</span><span>Claude API</span><span>Gemini API</span><span>Arduino</span><span>Git</span><span>Onshape</span><span>Excel</span></div>
       </div>
-    </section>
+      <div class="card">
+        <h3>Certifications</h3>
+        <div class="pills"><span>AWS Cloud Practitioner, 2026</span><span>Bloomberg Market Concepts, 2026</span><span>Google Data Analytics, 2025</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-  </main>
+<style>
+.contact{padding:110px 0;border-top:1px solid var(--line)}
+.contact h2{font:800 clamp(40px,6.4vw,84px)/.95 var(--sans);letter-spacing:-.05em;max-width:13ch}
+.contact p{color:var(--dim);font-size:18px;margin:20px 0 30px;max-width:46ch}
+.contact .addr{font:15px var(--mono);margin-top:18px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color:var(--dim)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring for Summer 2027?</h2>
+    <p>I'm looking for software engineering and quant internships. Email me about a role, or just to talk shop.</p>
+    <div class="btns">
+      <a class="btn p" href="mailto:vivaan.master07@gmail.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/vivaan-master-83622a257/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/VivaanMaster" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="addr">vivaan.master07@gmail.com</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Vivaan Master</span><span>Built with HTML, CSS and JavaScript</span></div></footer>
 
-  <footer class="footer mono">
-    Built from scratch with HTML, CSS &amp; JavaScript · <span id="year"></span>
-  </footer>
-
-  <script src="script.js"></script>
+<script>
+{
+  // one static decoration: a fan of simulated price paths, drawn once with a fixed seed
+  const svg = document.getElementById("fan");
+  let seed = 42; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const gauss = () => Math.sqrt(-2*Math.log(rnd() || 1e-9)) * Math.cos(2*Math.PI*rnd());
+  const N = 90, S = 120, W = 760, H = 420, paths = [];
+  for (let i = 0; i < N; i++){ let v = 0; const p = [0]; for (let t = 1; t <= S; t++){ v += .004 + .045*gauss(); p.push(v); } paths.push(p); }
+  const finals = paths.map(p => p[S]), lo = Math.min(...finals), hi = Math.max(...finals);
+  const span = Math.max(Math.abs(lo), Math.abs(hi)) * 1.1;
+  const X = t => 20 + t/S*(W-40), Y = v => H/2 - v/span*(H/2-20);
+  let out = `<defs><linearGradient id="g" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:var(--ai)"/><stop offset="1" style="stop-color:var(--quant)"/></linearGradient></defs>`;
+  paths.forEach(p => {
+    const d = p.map((v,t) => (t ? "L" : "M") + X(t).toFixed(1) + " " + Y(v).toFixed(1)).join("");
+    out += `<path d="${d}" fill="none" stroke="url(#g)" stroke-width="1" opacity=".22"/>`;
+  });
+  const med = Array.from({length:S+1}, (_,t) => { const c = paths.map(p => p[t]).sort((a,b) => a-b); return c[N>>1]; });
+  out += `<path d="${med.map((v,t) => (t ? "L" : "M") + X(t).toFixed(1) + " " + Y(v).toFixed(1)).join("")}" fill="none" style="stroke:var(--ink)" stroke-width="2" opacity=".55"/>`;
+  svg.innerHTML = out;
+}
+</script>
 </body>
 </html>
